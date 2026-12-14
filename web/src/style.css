@@ -1,0 +1,5 @@
+/* Tailwind v4 + daisyUI 5, compiled at build time (no CDN). */
+@import "tailwindcss";
+@plugin "daisyui" {
+  themes: silk --default, night --prefersdark;
+}

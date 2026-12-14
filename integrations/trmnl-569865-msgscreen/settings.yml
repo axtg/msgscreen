@@ -1,0 +1,38 @@
+---
+name: msgscreen
+description: Short messages with pictures
+strategy: polling
+no_screen_padding: 'yes'
+dark_mode: 'no'
+static_data: ''
+polling_verb: get
+framework_version: 3.4.3
+serverless_language: ''
+refresh_interval_floor: '15'
+polling_url: |-
+  {{ server_url | default: 'https://msgscreen.xadi.eu' | strip | append: '|' | replace: '/|', '' | remove: '|' }}/api/screen
+polling_headers: |-
+  Authorization: Bearer {{ screen_key }}
+  Accept: application/json
+polling_body: ''
+id: 569865
+oauth_enabled: 'false'
+oauth_pkce_enabled: 'no'
+refresh_interval: 15
+custom_fields:
+  - keyname: xadi.eu
+    name: About this plugin
+    field_type: author_bio
+    description: msgscreen was created by Xander (@axtg). It lets people send short messages with pictures to this screen, and shows the newest ones.
+    github_url: https://github.com/axtg/
+    learn_more_url: https://github.com/axtg/msgscreen
+    email_address: trmnl-plugin@xadi.eu
+  - keyname: server_url
+    name: msgscreen address
+    field_type: string
+    description: 'Change this only when you host msgscreen yourself. A trailing slash is ignored.'
+    default: https://msgscreen.xadi.eu
+  - keyname: screen_key
+    name: Screen key
+    field_type: password
+    description: 'Create a screen in msgscreen and copy its key here. The key can only read the messages of this one screen.'

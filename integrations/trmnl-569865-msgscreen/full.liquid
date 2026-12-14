@@ -1,0 +1,40 @@
+<div class="layout">
+  <div class="ms">
+    {% if header %}<div class="ms-head"></div>{% endif %}
+    {% if error == 'unauthorized' %}
+      <div class="ms-message title lg:title--large font--bold">msgscreen does not accept this key. Copy it again from msgscreen.</div>
+    {% elsif messages == nil %}
+      <div class="ms-message title lg:title--large font--bold">No answer from msgscreen. Check the screen key and the address in the plugin settings.</div>
+    {% elsif messages.size == 0 %}
+      <div class="ms-message ms-message--empty description description--large lg:description--xlarge">{{ labels.empty | escape }}</div>
+    {% else %}
+      {% comment %}One message gets the whole screen: pictures above a larger sentence. Two share it side by side.{% endcomment %}
+      {% if messages.size == 1 %}{% assign count = 'one' %}{% assign text_size = 'title--xxlarge' %}{% assign lines = 4 %}{% else %}{% assign count = 'two' %}{% assign text_size = 'title--large lg:title--xlarge' %}{% assign lines = 3 %}{% endif %}
+      <div class="ms-list ms-list--{{ count }}">
+        {% for m in messages limit: 2 %}
+          <div class="ms-item">
+            {% if m.text != blank %}
+              <div class="ms-main">
+                {% if m.emoji != blank %}<span class="ms-pics">{{ m.emoji | escape }}</span>{% endif %}
+                <div class="ms-body">
+                  <span class="ms-text title {{ text_size }} font--bold" data-clamp="{{ lines }}">{{ m.text | escape }}</span>
+                  <div class="ms-meta description description--large lg:description--xlarge">{{ m.from | escape }} &middot; {{ m.when | escape }}</div>
+                </div>
+              </div>
+            {% else %}
+              <div class="ms-main ms-main--solo">
+                <span class="ms-pics ms-pics--solo">{{ m.emoji | escape }}</span>
+              </div>
+              <div class="ms-meta description description--large lg:description--xlarge">{{ m.from | escape }} &middot; {{ m.when | escape }}</div>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+      {% if messages.size > 2 %}
+        <div class="ms-also description description--large lg:description--xlarge">{{ labels.also_from | escape }}
+          {% for m in messages offset: 2 %}{{ m.from | escape }} <span class="ms-pics">{{ m.emoji | escape }}</span>{% unless forloop.last %} &middot; {% endunless %}{% endfor %}
+        </div>
+      {% endif %}
+    {% endif %}
+  </div>
+</div>

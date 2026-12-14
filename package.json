@@ -1,0 +1,33 @@
+{
+  "name": "msgscreen",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Short messages for a TRMNL e-ink screen: a Hono server and a Vue page",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "scripts": {
+    "test": "TZ=UTC vitest run",
+    "build": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\" && tsc -p tsconfig.build.json",
+    "start": "node dist/src/index.js",
+    "dev": "tsx watch src/index.ts",
+    "cli": "tsx src/cli.ts",
+    "build:web": "npm --prefix web run build",
+    "test:e2e": "npm run build:web && playwright test"
+  },
+  "dependencies": {
+    "@hono/node-server": "2.1.8",
+    "better-sqlite3": "13.2.0",
+    "hono": "4.13.19",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "@types/better-sqlite3": "9.6.0",
+    "@types/node": "24.19.2",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2",
+    "vitest": "5.1.0"
+  }
+}

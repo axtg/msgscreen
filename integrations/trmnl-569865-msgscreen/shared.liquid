@@ -1,0 +1,34 @@
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Emoji:wght@400;700&display=swap">
+<style>
+  .ms { display: flex; flex-direction: column; width: 100%; height: 100%; color: #000; background: #fff; }
+  /* The framework's dark mode recolours its own text elements; pin them to black */
+  .screen .ms .description, .screen .ms .label, .screen .ms .title { color: #000; }
+  /* Reserved for a later version: renders nothing yet, so it takes no room */
+  .ms-head:empty { display: none; }
+  .ms-list { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }
+  /* Equal share per message, so a long sentence can never push the next block off the screen */
+  .ms-item { flex: 1 1 0; min-height: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: center; padding: 8px 12px; border-top: 2px solid #000; }
+  .ms-item:first-child { border-top: 0; }
+  .ms-main { display: flex; align-items: center; column-gap: 14px; min-height: 0; overflow: hidden; }
+  .ms-main--solo { justify-content: center; }
+  /* Outline emoji font; if it fails to load the pictures fall back to the system font and the sentence is unaffected */
+  /* The picture spans carry no framework text classes; the .screen prefix still keeps these rules ahead of any framework rule */
+  .screen .ms .ms-pics { flex: 0 0 auto; max-width: 50%; font-family: "Noto Emoji", sans-serif; font-weight: 400; font-size: 36px; line-height: 1.1; overflow-wrap: anywhere; }
+  /* One size for both devices: no class that identifies the larger device appears in the example recipes */
+  .screen .ms .ms-pics--solo { max-width: 100%; text-align: center; font-size: 96px; }
+  .ms-body { flex: 1 1 auto; min-width: 0; }
+  .ms-text { display: block; }
+  .ms-meta { padding-top: 6px; }
+  /* A single message: pictures on their own row above the sentence, so the sentence has the full width */
+  .ms-list--one .ms-item { padding: 16px 28px; }
+  .ms-list--one .ms-main { flex-direction: column; align-items: flex-start; row-gap: 10px; }
+  .screen .ms .ms-list--one .ms-pics { max-width: 100%; font-size: 64px; }
+  .screen .ms .ms-list--one .ms-pics--solo { font-size: 96px; white-space: nowrap; }
+  .ms-list--one .ms-main--solo { align-items: center; }
+  .ms-main--solo + .ms-meta { text-align: center; }
+  .ms-also { flex: 0 0 auto; padding: 4px 12px; border-top: 2px solid #000; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .screen .ms .ms-also .ms-pics { max-width: none; font-size: inherit; }
+  .ms-message { margin: 10px 12px; padding: 6px 8px; border: 2px solid #000; }
+  /* The quiet screen: its one line sits in the middle, so it does not look like a cut-off page */
+  .ms-message--empty { border: 0; text-align: center; margin: auto 12px; }
+</style>

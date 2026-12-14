@@ -1,0 +1,50 @@
+# msgscreen stack. On the server this file is /opt/docker-data/stacks/msgscreen/docker-compose.yml, next to:
+#   app/    the source (git archive of the deployed commit), build context
+#   data/   DATA_DIR: the databases (owned 1000:1000, mode 0700). Back up data/settings.sqlite only;
+#           data/content.sqlite is never backed up
+#   .env    APP_SECRET and the LLM_* variables (mode 0600, not in git; see env.example); not kept with the backup
+# No published ports: Caddy reaches msgscreen:3000 over caddy_net.
+name: msgscreen
+
+services:
+  msgscreen:
+    container_name: msgscreen
+    build:
+      context: ./app
+      dockerfile: deploy/Dockerfile
+    image: msgscreen:local
+    restart: unless-stopped
+    user: "1000:1000"
+    read_only: true
+    tmpfs:
+      - /tmp
+    init: true
+    stop_grace_period: 15s
+    mem_limit: 512m
+    pids_limit: 256
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    env_file: .env
+    environment:
+      BASE_URL: https://msgscreen.xadi.eu
+      DATA_DIR: /data
+    volumes:
+      - ./data:/data
+    networks:
+      - caddy_net
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:'+(process.env.PORT||3000)+'/healthz').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      start_period: 20s
+      retries: 3
+
+networks:
+  caddy_net:
+    external: true

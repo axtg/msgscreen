@@ -1,0 +1,7 @@
+# Add to the Caddyfile of the `caddy` container (it shares caddy_net with `msgscreen`), then reload Caddy.
+# No access log on purpose: requests carry bearer tokens. BASE_URL in compose.yml must match the site name.
+# HSTS is set here; msgscreen sets the other security headers itself.
+msgscreen.xadi.eu {
+	header Strict-Transport-Security "max-age=31536000"
+	reverse_proxy msgscreen:3000
+}

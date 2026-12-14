@@ -1,0 +1,12 @@
+# Build context for deploy/Dockerfile (repository root). Patterns are relative to the root, hence **/.
+.git
+**/node_modules
+**/dist
+test-results
+playwright-report
+.superpowers
+data
+**/*.sqlite
+**/*.sqlite-*
+**/.env*
+**/*.env
